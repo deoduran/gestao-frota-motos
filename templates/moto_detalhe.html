@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ moto.placa }}{% endblock %}
+{% block content %}
+<h2>{{ moto.modelo }} — {{ moto.placa }}</h2>
+<ul class="detalhes">
+  <li><strong>Ano:</strong> {{ moto.ano }}</li>
+  <li><strong>Km:</strong> {{ "{:,}".format(moto.km).replace(",", ".") }} km</li>
+  <li><strong>Status:</strong> <span class="tag {{ moto.status | replace(' ', '-') }}">{{ moto.status }}</span></li>
+</ul>
+<p>
+  <a class="btn" href="{{ url_for('editar_moto', moto_id=moto.id) }}">Editar</a>
+</p>
+
+<h3>Rastreador instalado</h3>
+{% if instalacao_ativa %}
+<p>
+  {{ instalacao_ativa.rast_modelo }} ({{ instalacao_ativa.serial }}) —
+  instalado em {{ instalacao_ativa.data }} por {{ instalacao_ativa.tecnico }}.
+</p>
+{% else %}
+<p>Nenhum rastreador instalado nesta moto.</p>
+{% endif %}
+
+<h3>Histórico de manutenção</h3>
+{% if manutencoes %}
+<table>
+  <thead><tr><th>Data</th><th>Serviço</th><th>Km</th><th>Custo</th></tr></thead>
+  <tbody>
+    {% for m in manutencoes %}
+    <tr>
+      <td>{{ m.data }}</td>
+      <td>{{ m.descricao }}</td>
+      <td>{{ "{:,}".format(m.km).replace(",", ".") + " km" if m.km is not none else "—" }}</td>
+      <td>R$ {{ "%.2f"|format(m.custo) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><strong>Total gasto em manutenção:</strong> R$ {{ "%.2f"|format(total_manutencao) }}</p>
+{% else %}
+<p>Nenhuma manutenção registrada para esta moto.</p>
+{% endif %}
+
+<h3>Registrar manutenção</h3>
+<form method="post" action="{{ url_for('nova_manutencao', moto_id=moto.id) }}">
+  <label>Data
+    <input type="date" name="data" value="{{ hoje }}">
+  </label>
+  <label>Serviço
+    <input type="text" name="descricao" required placeholder="Ex.: Troca de óleo e filtro">
+  </label>
+  <label>Custo (R$)
+    <input type="number" name="custo" min="0" step="0.01" value="0">
+  </label>
+  <label>Km na manutenção
+    <input type="number" name="km" min="0" step="1" placeholder="{{ moto.km }}">
+  </label>
+  <button type="submit">Registrar</button>
+</form>
+
+<h3>Excluir moto</h3>
+<p>Só é possível excluir se não houver rastreador instalado.</p>
+<form method="post" action="{{ url_for('excluir_moto', moto_id=moto.id) }}"
+      onsubmit="return confirm('Excluir esta moto e o histórico dela?');">
+  <button type="submit" class="danger">Excluir moto</button>
+</form>
+{% endblock %}

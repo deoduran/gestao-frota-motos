@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ "Editar rastreador" if rastreador else "Novo rastreador" }}{% endblock %}
+{% block content %}
+<h2>{{ "Editar rastreador" if rastreador else "Cadastrar rastreador" }}</h2>
+<form method="post">
+  <label>Modelo
+    <input type="text" name="modelo" required
+           value="{{ rastreador.modelo if rastreador else '' }}" placeholder="GT06">
+  </label>
+  <label>Serial
+    <input type="text" name="serial" required
+           value="{{ rastreador.serial if rastreador else '' }}" placeholder="GT06-1001">
+  </label>
+  <label>Status
+    <select name="status">
+      {% for s in status_list %}
+      <option value="{{ s }}" {% if rastreador and rastreador.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Salvar</button>
+  <a href="{{ url_for('listar_rastreadores') }}">Cancelar</a>
+</form>
+{% endblock %}

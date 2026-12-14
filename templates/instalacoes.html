@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Instalações{% endblock %}
+{% block content %}
+<h2>Instalações de rastreadores</h2>
+<p><a class="btn" href="{{ url_for('nova_instalacao') }}">+ Registrar instalação</a></p>
+
+{% if instalacoes %}
+<table>
+  <thead><tr><th>Data</th><th>Moto</th><th>Rastreador</th><th>Técnico</th><th>Status</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for inst in instalacoes %}
+    <tr>
+      <td>{{ inst.data }}</td>
+      <td>{{ inst.placa }} — {{ inst.modelo }}</td>
+      <td>{{ inst.rast_modelo }} ({{ inst.serial }})</td>
+      <td>{{ inst.tecnico }}</td>
+      <td>{{ "Ativa" if inst.ativa else "Removida em " + inst.data_remocao }}</td>
+      <td>
+        {% if inst.ativa %}
+        <form method="post" action="{{ url_for('remover_instalacao', inst_id=inst.id) }}"
+              onsubmit="return confirm('Remover esta instalação? O rastreador volta ao estoque.');">
+          <button type="submit">Remover</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhuma instalação registrada ainda.</p>
+{% endif %}
+{% endblock %}

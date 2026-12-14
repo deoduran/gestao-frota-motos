@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Rastreadores{% endblock %}
+{% block content %}
+<h2>Rastreadores GPS</h2>
+<p><a class="btn" href="{{ url_for('novo_rastreador') }}">+ Cadastrar rastreador</a></p>
+
+<form class="filtros" method="get" action="{{ url_for('listar_rastreadores') }}">
+  <select name="status">
+    <option value="">Todos os status</option>
+    {% for s in status_list %}
+    <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtrar</button>
+  {% if status %}<a href="{{ url_for('listar_rastreadores') }}">Limpar</a>{% endif %}
+</form>
+
+{% if rastreadores %}
+<table>
+  <thead><tr><th>Modelo</th><th>Serial</th><th>Status</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for r in rastreadores %}
+    <tr>
+      <td>{{ r.modelo }}</td>
+      <td>{{ r.serial }}</td>
+      <td><span class="tag {{ r.status | replace(' ', '-') }}">{{ r.status }}</span></td>
+      <td>
+        <a href="{{ url_for('editar_rastreador', rast_id=r.id) }}">Editar</a>
+        <form method="post" action="{{ url_for('excluir_rastreador', rast_id=r.id) }}"
+              onsubmit="return confirm('Excluir este rastreador?');" class="inline">
+          <button type="submit" class="link danger-text">Excluir</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhum rastreador encontrado.</p>
+{% endif %}
+{% endblock %}

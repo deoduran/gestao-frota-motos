@@ -1,0 +1,153 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: #f4f4f5;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+header {
+  background: #111827;
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+header h1 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+
+header nav a {
+  color: #d1d5db;
+  margin-right: 1.2rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+header nav a:hover { color: #fff; text-decoration: underline; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+footer {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.85rem;
+  padding: 1rem;
+}
+
+h2 { margin-top: 0; }
+h3 { margin-top: 1.8rem; }
+
+a { color: #1d4ed8; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin: 1rem 0;
+}
+
+th, td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th { background: #f9fafb; }
+
+form label {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-weight: 600;
+}
+
+form input, form select {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button, .btn {
+  background: #1d4ed8;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, .btn:hover { background: #1e40af; }
+
+button.danger { background: #b91c1c; }
+button.danger:hover { background: #991b1b; }
+.danger-text { color: #b91c1c; }
+button.link { background: none; padding: 0; font-weight: 400; }
+button.link:hover { text-decoration: underline; }
+form.inline { display: inline; }
+
+.filtros {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.filtros input, .filtros select {
+  width: auto;
+  margin-top: 0;
+}
+
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.flash.erro { background: #fee2e2; color: #991b1b; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.9rem;
+  text-align: center;
+}
+
+.card strong { display: block; font-size: 1.8rem; }
+.card span { color: #6b7280; font-size: 0.9rem; }
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #e5e7eb;
+}
+
+.tag.disponível, .tag.em-estoque { background: #dcfce7; color: #166534; }
+.tag.em-uso, .tag.instalado { background: #dbeafe; color: #1e40af; }
+.tag.em-manutenção, .tag.defeito { background: #fee2e2; color: #991b1b; }
+
+.detalhes { list-style: none; padding: 0; }
+.detalhes li { margin-bottom: 0.3rem; }

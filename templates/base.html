@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gestão de Frota{% endblock %} — Gestão de Frota de Motos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🏍️ Gestão de Frota de Motos</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Dashboard</a>
+      <a href="{{ url_for('listar_motos') }}">Motos</a>
+      <a href="{{ url_for('listar_rastreadores') }}">Rastreadores</a>
+      <a href="{{ url_for('listar_instalacoes') }}">Instalações</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>Projeto de portfólio — todos os dados são fictícios.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<section class="cards">
+  <article class="card">
+    <strong>{{ total_motos }}</strong>
+    <span>motos cadastradas</span>
+  </article>
+  <article class="card">
+    <strong>{{ motos_por_status.get('disponível', 0) }}</strong>
+    <span>disponíveis</span>
+  </article>
+  <article class="card">
+    <strong>{{ motos_por_status.get('em uso', 0) }}</strong>
+    <span>em uso</span>
+  </article>
+  <article class="card">
+    <strong>{{ motos_por_status.get('em manutenção', 0) }}</strong>
+    <span>em manutenção</span>
+  </article>
+  <article class="card">
+    <strong>{{ total_rast }}</strong>
+    <span>rastreadores no total</span>
+  </article>
+  <article class="card">
+    <strong>{{ rast_estoque }}</strong>
+    <span>em estoque</span>
+  </article>
+  <article class="card">
+    <strong>{{ rast_instalados }}</strong>
+    <span>instalados</span>
+  </article>
+  <article class="card">
+    <strong>{{ rast_defeito }}</strong>
+    <span>com defeito</span>
+  </article>
+</section>
+
+<h3>Motos em manutenção</h3>
+{% if em_manutencao %}
+<table>
+  <thead><tr><th>Placa</th><th>Modelo</th><th>Ano</th><th>Km</th><th></th></tr></thead>
+  <tbody>
+    {% for moto in em_manutencao %}
+    <tr>
+      <td>{{ moto.placa }}</td>
+      <td>{{ moto.modelo }}</td>
+      <td>{{ moto.ano }}</td>
+      <td>{{ "{:,}".format(moto.km).replace(",", ".") }} km</td>
+      <td><a href="{{ url_for('detalhe_moto', moto_id=moto.id) }}">Ver</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhuma moto em manutenção no momento.</p>
+{% endif %}
+
+<h3>Últimas instalações</h3>
+{% if ultimas_instalacoes %}
+<table>
+  <thead><tr><th>Data</th><th>Moto</th><th>Rastreador</th><th>Técnico</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for inst in ultimas_instalacoes %}
+    <tr>
+      <td>{{ inst.data }}</td>
+      <td>{{ inst.placa }} — {{ inst.modelo }}</td>
+      <td>{{ inst.rast_modelo }} ({{ inst.serial }})</td>
+      <td>{{ inst.tecnico }}</td>
+      <td>{{ "Ativa" if inst.ativa else "Removida" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhuma instalação registrada ainda.</p>
+{% endif %}
+{% endblock %}

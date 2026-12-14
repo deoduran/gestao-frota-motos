@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Motos{% endblock %}
+{% block content %}
+<h2>Motos</h2>
+<p><a class="btn" href="{{ url_for('nova_moto') }}">+ Cadastrar moto</a></p>
+
+<form class="filtros" method="get" action="{{ url_for('listar_motos') }}">
+  <input type="search" name="q" placeholder="Buscar por placa ou modelo..." value="{{ q }}">
+  <select name="status">
+    <option value="">Todos os status</option>
+    {% for s in status_list %}
+    <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Buscar</button>
+  {% if q or status %}<a href="{{ url_for('listar_motos') }}">Limpar</a>{% endif %}
+</form>
+
+{% if motos %}
+<table>
+  <thead><tr><th>Placa</th><th>Modelo</th><th>Ano</th><th>Km</th><th>Status</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for moto in motos %}
+    <tr>
+      <td>{{ moto.placa }}</td>
+      <td>{{ moto.modelo }}</td>
+      <td>{{ moto.ano }}</td>
+      <td>{{ "{:,}".format(moto.km).replace(",", ".") }} km</td>
+      <td><span class="tag {{ moto.status | replace(' ', '-') }}">{{ moto.status }}</span></td>
+      <td>
+        <a href="{{ url_for('detalhe_moto', moto_id=moto.id) }}">Detalhes</a>
+        <a href="{{ url_for('editar_moto', moto_id=moto.id) }}">Editar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhuma moto encontrada.</p>
+{% endif %}
+{% endblock %}

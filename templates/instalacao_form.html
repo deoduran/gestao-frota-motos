@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Nova instalação{% endblock %}
+{% block content %}
+<h2>Registrar instalação de rastreador</h2>
+{% if not rastreadores %}
+<p><strong>Não há rastreadores em estoque.</strong> Cadastre um rastreador com status "em estoque" antes de registrar uma instalação.</p>
+{% endif %}
+<form method="post">
+  <label>Moto
+    <select name="moto_id" required>
+      <option value="">— Escolha a moto —</option>
+      {% for moto in motos %}
+      <option value="{{ moto.id }}">{{ moto.placa }} — {{ moto.modelo }} ({{ moto.status }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Rastreador (em estoque)
+    <select name="rastreador_id" required>
+      <option value="">— Escolha o rastreador —</option>
+      {% for r in rastreadores %}
+      <option value="{{ r.id }}">{{ r.modelo }} — {{ r.serial }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Data da instalação
+    <input type="date" name="data" value="{{ hoje }}">
+  </label>
+  <label>Técnico responsável
+    <input type="text" name="tecnico" required placeholder="Nome de quem instalou">
+  </label>
+  <button type="submit">Registrar instalação</button>
+  <a href="{{ url_for('listar_instalacoes') }}">Cancelar</a>
+</form>
+{% endblock %}
