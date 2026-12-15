@@ -4,6 +4,12 @@ Sistema web para gerenciar uma frota de motos: cadastro de veículos, controle d
 
 > **Atenção:** todos os dados do projeto são fictícios. O projeto foi inspirado no trabalho real com controle de frota e instalação de rastreadores, mas não usa nenhum dado real de empresa, cliente ou veículo.
 
+## Demo no celular
+
+Versão de teste que abre direto no celular, sem instalar nada: https://muse.ai/s/gestao-de-frota-de-motos-teste-vf6xh768xaxqxln/5-qLWMGhmdYqeMN0tUKb8lQXpA8kKP-Ft06t2cOr1W4
+
+Os dados são fictícios e as alterações ficam salvas no navegador de quem testa. Histórico de atualizações em [CHANGELOG.md](CHANGELOG.md).
+
 ## O que o sistema faz
 
 - **Motos** — cadastro com placa, modelo, ano, km e status (disponível / em uso / em manutenção), com busca por placa ou modelo e filtro por status.
